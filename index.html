@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>外幣兌換器</title>
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="外幣兌換">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#1d4ed8">
+
+<style>
+:root{--bg:#f3f5f9;--card:#fff;--ink:#0f1b2d;--mute:#64748b;--line:#e3e8ef;--pri:#1d4ed8;--pri2:#0ea5e9;--soft:#eaf0fe;--ok:#059669;--warn:#b45309;--shadow:0 6px 24px rgba(15,27,45,.08);
+color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1220;--card:#121c2e;--ink:#e8eef8;--mute:#93a3ba;--line:#223049;--pri:#6ea0ff;--pri2:#38bdf8;--soft:#18284a;--ok:#34d399;--warn:#fbbf24;--shadow:0 6px 24px rgba(0,0,0,.4);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b1220;--card:#121c2e;--ink:#e8eef8;--mute:#93a3ba;--line:#223049;--pri:#6ea0ff;--pri2:#38bdf8;--soft:#18284a;--ok:#34d399;--warn:#fbbf24;--shadow:0 6px 24px rgba(0,0,0,.4);color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 -apple-system,BlinkMacSystemFont,"PingFang HK","Noto Sans HK","Microsoft JhengHei",system-ui,sans-serif}
+.wrap{max-width:600px;margin:0 auto;padding:20px 16px 40px}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+h1{font-size:27px;margin:0;letter-spacing:.5px}
+h1 small{display:block;font-size:14px;font-weight:400;color:var(--mute);letter-spacing:0}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px;margin-bottom:14px}
+.seg button{border:0;background:none;color:var(--mute);font-weight:600;font-size:17px;font-family:inherit;padding:12px;border-radius:10px;cursor:pointer}
+.seg button.on{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:18px;margin-bottom:14px}
+label,.lb{display:block;font-size:14px;color:var(--mute);margin:0 0 6px;font-weight:600}
+input,select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;outline:none}
+input:focus,select:focus{border-color:var(--pri);box-shadow:0 0 0 3px var(--soft)}
+.amt{font-size:34px;font-weight:700;padding:14px}
+.pair{display:grid;grid-template-columns:1fr 44px 1fr;gap:8px;align-items:end;margin-top:14px}
+.swap{height:46px;border-radius:12px;border:1px solid var(--line);background:var(--soft);color:var(--pri);font-size:24px;cursor:pointer}
+.res{margin-top:18px;padding:18px;border-radius:14px;background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff}
+.res .s{font-size:15px;opacity:.85}
+.res .b{font-size:40px;font-weight:700;line-height:1.2;word-break:break-all;margin:2px 0 8px}
+.res .r{font-size:15px;opacity:.9}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 14px;font-weight:600;font-size:15px;font-family:inherit;cursor:pointer}
+.chip.on{background:var(--soft);border-color:var(--pri);color:var(--pri)}
+.upd{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.upd .t{font-size:15px;color:var(--mute)}
+.upd .t b{color:var(--ink)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--warn);margin-right:6px}
+.dot.live{background:var(--ok)}
+.btn{border:0;border-radius:12px;background:var(--pri);color:#fff;font-weight:600;font-size:16px;font-family:inherit;padding:12px 18px;cursor:pointer;white-space:nowrap}
+.btn{background:linear-gradient(135deg,#1d4ed8,#0ea5e9);color:#fff;font-weight:700;box-shadow:0 4px 12px rgba(29,78,216,.35)}
+.btn:disabled{opacity:.6}
+.msg{font-size:15px;margin-top:10px;display:none}
+.msg.show{display:block}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+h2{font-size:18px;margin:0 0 12px}
+.tbl{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th{font-size:14px;color:var(--mute);text-align:right;font-weight:600;padding:6px 4px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+td{padding:10px 4px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td:first-child{font-weight:600}
+td small{display:block;color:var(--mute);font-weight:400;font-size:13px}
+tr:last-child td{border-bottom:0}
+.kv{display:flex;justify-content:space-between;font-size:16px;padding:6px 0}
+.kv b{font-variant-numeric:tabular-nums}
+.note{font-size:14px;color:var(--mute);line-height:1.7}
+.note a{color:var(--pri)}
+.hide{display:none}
+.cc{margin-top:8px}.cc svg{width:100%;height:auto;display:block;touch-action:pan-y}
+.ph{padding:40px 8px;text-align:center;color:var(--mute);font-size:15px;line-height:1.7}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.stats div{background:var(--bg);border-radius:12px;padding:10px 12px;font-size:14px;color:var(--mute)}
+.stats b{display:block;font-size:18px;color:var(--ink);font-variant-numeric:tabular-nums}
+#rd{font-size:15px;min-height:26px;margin-top:12px;color:var(--mute)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>外幣兌換器<small>主要貨幣 · 即時換算 · 進階工具</small></h1></header>
+
+<div class="seg" role="tablist">
+<button id="t1" class="on" onclick="tab(1)">基本版</button>
+<button id="t2" onclick="tab(2)">進階版</button>
+</div>
+
+<div class="card" id="p1">
+<label for="a1">金額</label>
+<input id="a1" class="amt" type="text" inputmode="decimal" value="1000" autocomplete="off">
+<div class="pair">
+<div><label for="f1">由</label><select id="f1"></select></div>
+<button class="swap" onclick="swap()" aria-label="對調">⇄</button>
+<div><label for="g1">兌換為</label><select id="g1"></select></div>
+</div>
+<div class="res"><div class="s" id="rs"></div><div class="b" id="rb"></div><div class="r" id="rr"></div></div>
+<div class="chips" id="quick"></div>
+</div>
+
+<div id="p2" class="hide">
+<div class="card">
+<div class="row2">
+<div><label for="a2">金額</label><input id="a2" type="text" inputmode="decimal" value="10000"></div>
+<div><label for="f2">由</label><select id="f2"></select></div>
+</div>
+<div style="margin-top:12px"><label for="fee">兌換差價／手續費（%）</label><input id="fee" type="text" inputmode="decimal" value="0.5"></div>
+<div class="note" style="margin-top:6px">銀行或找換店一般會在中間價上加減差價，輸入後下表會顯示實際可得金額。</div>
+</div>
+
+<div class="card">
+<h2>多幣種同時換算</h2>
+<div class="chips" id="pick"></div>
+<div class="tbl" style="margin-top:12px"><table><thead><tr><th>貨幣</th><th>中間價</th><th>扣費後可得</th></tr></thead><tbody id="tb"></tbody></table></div>
+</div>
+
+<div class="card">
+<h2>反向計算：我想要多少，需要換多少？</h2>
+<div class="row2">
+<div><label for="a3">目標金額</label><input id="a3" type="text" inputmode="decimal" value="50000"></div>
+<div><label for="g3">目標貨幣</label><select id="g3"></select></div>
+</div>
+<div style="margin-top:12px" id="rev"></div>
+</div>
+
+<div class="card">
+<h2>報價比較：你的報價貴不貴？</h2>
+<label for="q">輸入銀行／找換店報價（1 <span id="ql"></span> = ? <span id="qt"></span>）</label>
+<input id="q" type="text" inputmode="decimal" placeholder="例如 0.0485">
+<div style="margin-top:12px" id="qr" class="note">輸入報價後，這裡會顯示與中間價的差距。</div>
+</div>
+</div>
+
+<div class="card" id="ch"><h2 id="cht">歷史走勢</h2><div class="chips" id="rng" style="margin-top:0"></div><div id="rd"></div><div class="cc" id="cc"></div><div class="stats" id="cs"></div></div>
+
+<div class="card">
+<div class="upd">
+<div class="t"><span class="dot" id="dot"></span><b id="st"></b><br><span id="sd"></span></div>
+<button class="btn" id="ub" onclick="upd()">↻ 更新匯率</button>
+</div>
+<div class="msg" id="msg"></div>
+</div>
+
+<div class="note">
+<b>資料來源</b><br>
+內置快照：API Ninjas 公布的中間市場價（mid-market rate），於 2026 年 11 月 26 日取得，以美元為基準計算交叉匯率。<br>
+按「更新匯率」會嘗試連線 <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">ExchangeRate-API</a>（open.er-api.com）取得最新報價；若當前環境不允許對外連線，會保留快照並提示。<br>
+歷史走勢：<a href="https://frankfurter.dev" target="_blank" rel="noopener">Frankfurter</a>（歐洲央行參考匯率），需要連網才能載入，並不涵蓋全部貨幣。<br>中間價只作參考，並非銀行買入／賣出價，實際交易請以銀行或找換店報價為準。本工具不構成投資或財務建議。
+</div>
+</div>
+
+<script>
+var C=[["USD","美元","🇺🇸",1],["EUR","歐元","🇪🇺",1],["JPY","日圓","🇯🇵",1],["GBP","英鎊","🇬🇧",1],["CNY","人民幣","🇨🇳",1],["HKD","港元","🇭🇰",1],["AUD","澳元","🇦🇺",1],["CAD","加拿大元","🇨🇦",1],["CHF","瑞士法郎","🇨🇭",1],["SGD","新加坡元","🇸🇬",1],
+["NZD","紐西蘭元","🇳🇿",0],["KRW","韓圜","🇰🇷",0],["TWD","新台幣","🇹🇼",0],["THB","泰銖","🇹🇭",0],["MYR","馬來西亞令吉","🇲🇾",0],["IDR","印尼盾","🇮🇩",0],["PHP","菲律賓披索","🇵🇭",0],["INR","印度盧比","🇮🇳",0],["AED","阿聯酋迪拉姆","🇦🇪",0],["SAR","沙特里亞爾","🇸🇦",0],["ILS","以色列新謝克爾","🇮🇱",0],["TRY","土耳其里拉","🇹🇷",0],["SEK","瑞典克朗","🇸🇪",0],["NOK","挪威克朗","🇳🇴",0],["DKK","丹麥克朗","🇩🇰",0],["PLN","波蘭茲羅提","🇵🇱",0],["CZK","捷克克朗","🇨🇿",0],["HUF","匈牙利福林","🇭🇺",0],["ZAR","南非蘭特","🇿🇦",0],["BRL","巴西雷亞爾","🇧🇷",0],["MXN","墨西哥披索","🇲🇽",0],["ARS","阿根廷披索","🇦🇷",0],["COP","哥倫比亞披索","🇨🇴",0]];
+var R={USD:1,EUR:.9115,GBP:.7627,JPY:159.22,CAD:1.4216,AUD:1.5091,NZD:1.8233,CHF:.8312,SEK:10.2365,NOK:9.8024,CNY:6.6645,HKD:7.8385,SGD:1.2902,KRW:1344.93,INR:92.2378,TWD:33.204,THB:34.0565,IDR:18354,PHP:63.6399,MYR:4.1199,DKK:6.8127,PLN:4.0764,CZK:22.266,HUF:339.1,TRY:50.6771,ILS:3.3796,AED:3.6725,SAR:3.7531,ZAR:17.5542,BRL:5.8233,MXN:19.6023,ARS:1602.99,COP:3559.4};
+var meta={};C.forEach(function(c){meta[c[0]]=c});
+var live=false,stamp="2026-11-26（內置快照）",pickSet=["USD","EUR","JPY","GBP","CNY","AUD"];
+var $=function(i){return document.getElementById(i)};
+
+function num(v){v=parseFloat(String(v).replace(/,/g,""));return isFinite(v)?v:0}
+function dec(code){return ["JPY","KRW","IDR","HUF","COP","ARS"].indexOf(code)>=0?0:2}
+function fmt(v,code){var d=code?dec(code):2;return v.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d})}
+function rate(v){return v>=100?v.toFixed(2):v>=1?v.toFixed(4):v.toPrecision(4)}
+function cv(a,f,t){return a/R[f]*R[t]}
+function lab(c){return meta[c][2]+" "+c+" "+meta[c][1]}
+
+function fillSel(id,val){
+var s=$(id),h="<optgroup label=\"主要貨幣\">";
+C.forEach(function(c,i){
+if(i==10)h+="</optgroup><optgroup label=\"其他貨幣\">";
+h+="<option value=\""+c[0]+"\">"+lab(c[0])+"</option>"});
+s.innerHTML=h+"</optgroup>";s.value=val}
+
+function calc1(){
+var a=num($("a1").value),f=$("f1").value,t=$("g1").value;
+$("rs").textContent=fmt(a,f)+" "+f+" ＝";
+$("rb").textContent=fmt(cv(a,f,t),t)+" "+t;
+$("rr").textContent="1 "+f+" ＝ "+rate(cv(1,f,t))+" "+t+"　｜　1 "+t+" ＝ "+rate(cv(1,t,f))+" "+f;
+var q=$("quick"),h="";[100,500,1000,5000,10000].forEach(function(v){h+="<button class=\"chip"+(a==v?" on":"")+"\" onclick=\"setA("+v+")\">"+v.toLocaleString("en-US")+"</button>"});
+q.innerHTML=h}
+function setA(v){$("a1").value=v;calc1()}
+function swap(){var f=$("f1").value;$("f1").value=$("g1").value;$("g1").value=f;calc1();save();chart()}
+
+function calc2(){
+var a=num($("a2").value),f=$("f2").value,fee=Math.min(Math.max(num($("fee").value),0),50)/100;
+var p="";C.slice(0,10).concat(C.slice(10)).forEach(function(c){if(c[0]!=f)p+="<button class=\"chip"+(pickSet.indexOf(c[0])>=0?" on":"")+"\" data-c=\""+c[0]+"\">"+c[0]+"</button>"});
+$("pick").innerHTML=p;
+var h="";
+pickSet.filter(function(c){return c!=f}).forEach(function(t){
+var mid=cv(a,f,t);
+h+="<tr><td>"+meta[t][2]+" "+t+"<small>"+meta[t][1]+"</small></td><td>"+fmt(mid,t)+"<small>1 "+f+" = "+rate(cv(1,f,t))+"</small></td><td><b>"+fmt(mid*(1-fee),t)+"</b><small>實際 "+rate(cv(1,f,t)*(1-fee))+"</small></td></tr>"});
+$("tb").innerHTML=h||"<tr><td colspan=3 style=\"text-align:center;color:var(--mute)\">請在上方選擇貨幣</td></tr>";
+var g=$("g3").value,need=num($("a3").value);
+var mid=cv(need,g,f),withFee=mid/(1-fee);
+$("rev").innerHTML="<div class=\"kv\"><span>按中間價需要</span><b>"+fmt(mid,f)+" "+f+"</b></div><div class=\"kv\"><span>計入 "+(fee*100).toFixed(2)+"% 差價後需要</span><b>"+fmt(withFee,f)+" "+f+"</b></div><div class=\"kv\"><span>額外成本</span><b>"+fmt(withFee-mid,f)+" "+f+"</b></div>";
+$("ql").textContent=f;$("qt").textContent=g;calcQ()}
+
+function calcQ(){
+var f=$("f2").value,g=$("g3").value,q=num($("q").value),m=cv(1,f,g);
+if(!q||f==g){$("qr").innerHTML="輸入報價後，這裡會顯示與中間價的差距。";return}
+var d=(q/m-1)*100,c=d<0?"var(--warn)":"var(--ok)";
+$("qr").innerHTML="<div class=\"kv\"><span>中間價 1 "+f+" ＝</span><b>"+rate(m)+" "+g+"</b></div><div class=\"kv\"><span>你的報價較中間價</span><b style=\"color:"+c+"\">"+(d>0?"+":"")+d.toFixed(2)+"%</b></div><div class=\"note\">"+(d<0?"負數代表你收到的比中間價少，差距越大成本越高。":"正數代表報價優於中間價，請留意是否另有手續費。")+"</div>"}
+
+function tab(n){
+$("p1").classList.toggle("hide",n!=1);$("p2").classList.toggle("hide",n!=2);
+$("t1").classList.toggle("on",n==1);$("t2").classList.toggle("on",n==2);
+if(n==2)calc2();else calc1();chart()}
+
+function status(){
+$("dot").className="dot"+(live?" live":"");
+$("st").textContent=live?"即時匯率（ExchangeRate-API）":"匯率快照（API Ninjas）";
+$("sd").textContent="資料時間："+stamp}
+
+function say(t,ok){var m=$("msg");m.textContent=t;m.style.color=ok?"var(--ok)":"var(--warn)";m.className="msg show"}
+
+function upd(){
+var b=$("ub");b.disabled=true;b.textContent="更新中…";$("msg").className="msg";
+var ctl=new AbortController(),to=setTimeout(function(){ctl.abort()},8000);
+fetch("https://open.er-api.com/v6/latest/USD",{signal:ctl.signal}).then(function(r){return r.json()}).then(function(j){
+if(j.result!=="success")throw 0;
+var n=0;C.forEach(function(c){if(j.rates&&j.rates[c[0]]){R[c[0]]=j.rates[c[0]];n++}});
+live=true;stamp=new Date(j.time_last_update_utc).toLocaleString("zh-HK");
+say("已更新 "+n+" 種貨幣匯率。",true);refresh();save()
+}).catch(function(){
+say("暫時未能連線取得最新匯率（此頁面所在環境可能限制對外連線），現時仍顯示 2026-11-26 的內置快照。",false)
+}).then(function(){clearTimeout(to);b.disabled=false;b.textContent="↻ 更新匯率"})}
+
+function refresh(){status();calc1();if(!$("p2").classList.contains("hide"))calc2()}
+function save(){try{localStorage.setItem("fx",JSON.stringify({f:$("f1").value,g:$("g1").value}))}catch(e){}}
+
+fillSel("f1","HKD");fillSel("g1","JPY");fillSel("f2","HKD");fillSel("g3","JPY");
+try{var s=JSON.parse(localStorage.getItem("fx")||"null");if(s&&meta[s.f]&&meta[s.g]){$("f1").value=s.f;$("g1").value=s.g}}catch(e){}
+$("a1").addEventListener("input",calc1);
+$("f1").addEventListener("change",function(){calc1();save();chart()});
+$("g1").addEventListener("change",function(){calc1();save();chart()});
+["a2","fee","a3","f2","g3"].forEach(function(i){$(i).addEventListener("input",calc2);$(i).addEventListener("change",calc2)});
+$("q").addEventListener("input",calcQ);
+$("pick").addEventListener("click",function(e){var c=e.target.getAttribute&&e.target.getAttribute("data-c");if(!c)return;var i=pickSet.indexOf(c);if(i>=0)pickSet.splice(i,1);else pickSet.push(c);calc2()});
+$("f2").addEventListener("change",chart);$("g3").addEventListener("change",chart);
+$("rng").addEventListener("click",function(e){var r=e.target.getAttribute&&e.target.getAttribute("data-r");if(r){rg=r;doChart()}});
+
+var rg="3M",DY={"1M":30,"3M":90,"6M":182,"1Y":365,"5Y":1826},hc={},ct,cur="";
+try{hc=JSON.parse(localStorage.getItem("fxh")||"{}")}catch(e){hc={}}
+function pairNow(){return $("p1").classList.contains("hide")?[$("f2").value,$("g3").value]:[$("f1").value,$("g1").value]}
+function ymd(d){return d.toISOString().slice(0,10)}
+function chart(){clearTimeout(ct);ct=setTimeout(doChart,300)}
+function rngBar(){var h="";["1M","3M","6M","1Y","5Y"].forEach(function(r){h+="<button class=\"chip"+(r==rg?" on":"")+"\" data-r=\""+r+"\">"+r+"</button>"});$("rng").innerHTML=h}
+function cfail(m){$("cc").innerHTML="<div class=\"ph\">"+m+"</div>";$("cs").innerHTML="";$("rd").textContent=""}
+function doChart(){
+var p=pairNow(),f=p[0],t=p[1],k=f+t+rg,c=hc[k];cur=k;
+$("cht").textContent="歷史走勢：1 "+f+" 兌 "+t;rngBar();
+if(f==t){cfail("請選擇兩種不同的貨幣。");return}
+if(c&&Date.now()-c.t<216e5){draw(c.a);return}
+$("cc").innerHTML="<div class=\"ph\">載入走勢中…</div>";
+var e=new Date(),s=new Date(e.getTime()-DY[rg]*864e5),ctl=new AbortController(),to=setTimeout(function(){ctl.abort()},8000);
+fetch("https://api.frankfurter.dev/v1/"+ymd(s)+".."+ymd(e)+"?base="+f+"&symbols="+t,{signal:ctl.signal}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
+var a=Object.keys(j.rates).sort().map(function(d){return [d,j.rates[d][t]]}).filter(function(x){return x[1]>0});
+if(a.length<2)throw 0;
+hc[k]={t:Date.now(),a:a};var ks=Object.keys(hc);if(ks.length>8)delete hc[ks[0]];
+try{localStorage.setItem("fxh",JSON.stringify(hc))}catch(x){}
+if(cur==k)draw(a)
+}).catch(function(){if(cur!=k)return;if(c){draw(c.a,c.t);return}cfail("暫時未能載入歷史走勢。<br>此頁面所在環境可能限制對外連線，或資料來源未涵蓋這組貨幣。<br>把檔案下載後在瀏覽器開啟，即可顯示走勢圖。")}).then(function(){clearTimeout(to)})}
+function draw(a,stale){
+var p=pairNow(),v=a.map(function(x){return x[1]}),n=a.length,mn=Math.min.apply(null,v),mx=Math.max.apply(null,v),av=v.reduce(function(s,x){return s+x},0)/n,ch=(v[n-1]/v[0]-1)*100;
+var W=600,H=290,L=6,RR=72,T=14,B=30,pd=(mx-mn)*.1||mx*.01,lo=mn-pd,hi=mx+pd,d="",g="",i;
+function X(i){return L+(W-L-RR)*i/(n-1)}function Y(x){return T+(H-T-B)*(1-(x-lo)/(hi-lo))}
+function fx(x){return "1 "+p[0]+" ＝ "+rate(x)+" "+p[1]}
+for(i=0;i<n;i++)d+=(i?"L":"M")+X(i).toFixed(1)+","+Y(v[i]).toFixed(1);
+[mn,(mn+mx)/2,mx].forEach(function(y){g+="<line x1=\""+L+"\" x2=\""+(W-RR)+"\" y1=\""+Y(y).toFixed(1)+"\" y2=\""+Y(y).toFixed(1)+"\" stroke=\"var(--line)\" stroke-dasharray=\"3 4\"/><text x=\""+(W-RR+6)+"\" y=\""+(Y(y)+5).toFixed(1)+"\" fill=\"var(--mute)\" font-size=\"15\">"+rate(y)+"</text>"});
+g+="<text x=\""+L+"\" y=\""+(H-8)+"\" fill=\"var(--mute)\" font-size=\"15\">"+a[0][0]+"</text><text x=\""+(W-RR)+"\" y=\""+(H-8)+"\" text-anchor=\"end\" fill=\"var(--mute)\" font-size=\"15\">"+a[n-1][0]+"</text>";
+$("cc").innerHTML="<svg id=\"sv\" viewBox=\"0 0 "+W+" "+H+"\"><defs><linearGradient id=\"gr\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" style=\"stop-color:var(--pri);stop-opacity:.28\"/><stop offset=\"1\" style=\"stop-color:var(--pri);stop-opacity:0\"/></linearGradient></defs>"+g+"<path d=\""+d+"L"+X(n-1).toFixed(1)+","+(H-B)+"L"+L+","+(H-B)+"Z\" fill=\"url(#gr)\"/><path d=\""+d+"\" fill=\"none\" stroke=\"var(--pri)\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><line id=\"vl\" y1=\""+T+"\" y2=\""+(H-B)+"\" stroke=\"var(--mute)\" opacity=\"0\"/><circle id=\"vc\" r=\"5.5\" fill=\"var(--pri)\" stroke=\"var(--card)\" stroke-width=\"2\" opacity=\"0\"/></svg>";
+var cc=ch>=0?"var(--ok)":"var(--warn)";
+$("cs").innerHTML="<div>最高<b>"+rate(mx)+"</b></div><div>最低<b>"+rate(mn)+"</b></div><div>平均<b>"+rate(av)+"</b></div><div>區間變動<b style=\"color:"+cc+"\">"+(ch>=0?"+":"")+ch.toFixed(2)+"%</b></div>";
+var rd=$("rd"),df=(stale?"（離線舊資料，更新於 "+new Date(stale).toLocaleString("zh-HK")+"）":"")+"最新 "+a[n-1][0]+"　"+fx(v[n-1]);
+rd.textContent=df;
+var sv=$("sv"),vl=$("vl"),vc=$("vc");
+function mv(e){var r=sv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*W,j=Math.round((x-L)/(W-L-RR)*(n-1));j=Math.max(0,Math.min(n-1,j));vl.setAttribute("x1",X(j));vl.setAttribute("x2",X(j));vl.setAttribute("opacity",.5);vc.setAttribute("cx",X(j));vc.setAttribute("cy",Y(v[j]));vc.setAttribute("opacity",1);rd.textContent=a[j][0]+"　"+fx(v[j])}
+sv.addEventListener("pointermove",mv);sv.addEventListener("pointerdown",mv);
+sv.addEventListener("pointerleave",function(){vl.setAttribute("opacity",0);vc.setAttribute("opacity",0);rd.textContent=df})}
+
+refresh();chart();
+</script>
+</body>
+</html>
