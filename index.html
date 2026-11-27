@@ -138,10 +138,7 @@ tr:last-child td{border-bottom:0}
 </div>
 
 <div class="note">
-<b>資料來源</b><br>
-內置快照：API Ninjas 公布的中間市場價（mid-market rate）。<br>
-按「更新匯率」會嘗試連線 <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">ExchangeRate-API</a>（open.er-api.com）取得最新報價；若當前環境不允許對外連線，會保留快照並提示。<br>
-歷史走勢：<a href="https://frankfurter.dev" target="_blank" rel="noopener">Frankfurter</a>（歐洲央行參考匯率），需要連網才能載入，並不涵蓋全部貨幣。<br>中間價只作參考，並非銀行買入／賣出價，實際交易請以銀行或找換店報價為準。本工具不構成投資或財務建議。
+<b>資料來源</b><br>匯率：<a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">ExchangeRate-API</a>，約每日更新一次，並非逐秒即時報價。<br>歷史走勢：<a href="https://frankfurter.dev" target="_blank" rel="noopener">Frankfurter</a>（歐洲央行參考匯率），不涵蓋全部貨幣。<br>未能連線時會改用內置快照（API Ninjas）。<br>中間價只作參考，並非銀行買入／賣出價，實際交易請以銀行或找換店報價為準。本工具不構成投資或財務建議。
 </div>
 </div>
 
@@ -204,21 +201,21 @@ if(n==2)calc2();else calc1();chart()}
 
 function status(){
 $("dot").className="dot"+(live?" live":"");
-$("st").textContent=live?"即時匯率（ExchangeRate-API）":"匯率快照（API Ninjas）";
-$("sd").textContent="資料時間："+stamp}
+$("st").textContent=live?"最新匯率（ExchangeRate-API）":"匯率快照（API Ninjas）";
+$("sd").textContent="資料時間："+stamp+(live?"　·　來源每日更新一次":"")}
 
 function say(t,ok){var m=$("msg");m.textContent=t;m.style.color=ok?"var(--ok)":"var(--warn)";m.className="msg show"}
 
-function upd(){
+function upd(q){
 var b=$("ub");b.disabled=true;b.textContent="更新中…";$("msg").className="msg";
 var ctl=new AbortController(),to=setTimeout(function(){ctl.abort()},8000);
 fetch("https://open.er-api.com/v6/latest/USD",{signal:ctl.signal}).then(function(r){return r.json()}).then(function(j){
 if(j.result!=="success")throw 0;
 var n=0;C.forEach(function(c){if(j.rates&&j.rates[c[0]]){R[c[0]]=j.rates[c[0]];n++}});
-live=true;stamp=new Date(j.time_last_update_utc).toLocaleString("zh-HK");
+live=true;stamp=new Date(j.time_last_update_utc).toLocaleString("zh-HK",{timeZone:"Asia/Hong_Kong",hourCycle:"h23",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"})+"（香港時間）";
 say("已更新 "+n+" 種貨幣匯率。",true);refresh();save()
 }).catch(function(){
-say("暫時未能連線取得最新匯率（此頁面所在環境可能限制對外連線），現時仍顯示 2026-11-26 的內置快照。",false)
+if(!q)say("暫時未能連線取得最新匯率（此頁面所在環境可能限制對外連線），現時仍顯示 2026-11-26 的內置快照。",false)
 }).then(function(){clearTimeout(to);b.disabled=false;b.textContent="↻ 更新匯率"})}
 
 function refresh(){status();calc1();if(!$("p2").classList.contains("hide"))calc2()}
@@ -274,7 +271,7 @@ function mv(e){var r=sv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*W,j
 sv.addEventListener("pointermove",mv);sv.addEventListener("pointerdown",mv);
 sv.addEventListener("pointerleave",function(){vl.setAttribute("opacity",0);vc.setAttribute("opacity",0);rd.textContent=df})}
 
-refresh();chart();
+refresh();chart();upd(true);
 </script>
 </body>
 </html>
